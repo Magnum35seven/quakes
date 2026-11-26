@@ -3,12 +3,12 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW reg failed:', err));
 }
 
-// 1. Initialize Map with a Lighter, High-Contrast Basemap Theme
+// 1. Initialize Map with free OpenStreetMap tiles (no API key required)
 const map = L.map('map', { zoomControl: false }).setView([20, 0], 2);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  maxZoom: 18
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+  maxZoom: 19
 }).addTo(map);
 
 // 2. Initialize Layer Groups (Fallback to standard L.layerGroup if Cluster plugin is missing)
